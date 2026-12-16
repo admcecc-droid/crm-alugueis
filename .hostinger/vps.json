@@ -1,0 +1,7 @@
+{
+  "virtual_machine_id": 2066831,
+  "ipv4": "177.7.34.213",
+  "domain": "alugueis.agenteconsultor.com.br",
+  "deploy": "docker-manager",
+  "project_name": "crm-alugueis"
+}

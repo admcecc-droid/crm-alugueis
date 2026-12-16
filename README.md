@@ -72,3 +72,11 @@ Os dados dos testes são fictícios. A pasta `exemplos/` traz um recibo de alugu
 - CSV do Bradesco: layout validado com extrato real em 15/12/2026 (`CSV_BRADESCO` em `src/dominio/extrato.ts`). Esse CSV não traz o nome de quem enviou o PIX, então a conciliação usa valor e data; dois créditos de mesmo valor no mesmo período vão para o administrador decidir.
 - Extrato da Caixa: ainda falta validar com um arquivo real antes de liberar a baixa automática dessa conta.
 - Estorno de parcela quitada ainda não existe: hoje a quitação é definitiva.
+
+## Publicação
+
+O sistema está em https://alugueis.agenteconsultor.com.br, no VPS srv2066831 da Hostinger:
+
+- **Contêiner:** projeto `crm-alugueis` do gerenciador de Docker. Ele baixa do GitHub a versão indicada em `VERSAO`, compila uma vez e atende em 127.0.0.1:3010.
+- **nginx e HTTPS:** o nginx do servidor encaminha o subdomínio para esse contêiner, com certificado Let's Encrypt, configurado por `deploy/configurar-nginx.sh`.
+- **Nova versão:** para publicar, atualize `VERSAO` e `URL_CODIGO` no projeto do gerenciador de Docker com o commit novo.
