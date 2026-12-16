@@ -5,7 +5,7 @@ const raiz = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: { serverActions: { bodySizeLimit: '10mb' } },
+  experimental: { serverActions: { bodySizeLimit: '15mb' } },
   webpack: (config) => {
     config.resolve.alias['@'] = raiz;
     return config;

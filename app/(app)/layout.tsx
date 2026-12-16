@@ -7,6 +7,7 @@ const MENU: [string, string][] = [
   ['/parcelas', 'Parcelas'],
   ['/extratos', 'Extratos'],
   ['/contratos', 'Contratos'],
+  ['/documentos', 'Documentos'],
   ['/despesas', 'Despesas'],
   ['/imoveis', 'Imóveis'],
   ['/inquilinos', 'Inquilinos'],
