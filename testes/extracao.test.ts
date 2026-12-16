@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { centavosDe, cnpjValido, cpfValido, dataISO, documentoValido, escolha, percentual, reaisCampo, valor } from '../src/extracao/normalizar';
-import { ErroExtracao, lerResposta, montarRequisicao } from '../src/extracao/cliente';
+import { ErroExtracao, lerResposta, limparChave, montarRequisicao } from '../src/extracao/cliente';
 import { ferramentaExtracao, NOME_FERRAMENTA } from '../src/extracao/esquemas';
 
 // Números de documento abaixo são exemplos fictícios que apenas passam no cálculo do dígito verificador.
@@ -63,6 +63,13 @@ describe('requisição à API de leitura', () => {
     expect(f.input_schema.required).toContain('multa_percentual');
     expect(f.input_schema.required).toContain('locadores');
     expect(f.input_schema.required).toContain('observacoes');
+  });
+
+  it('aproveita só a chave quando o terminal cola lixo junto', () => {
+    expect(limparChave('\u001b[200~sk-ant-api03-AbC_d-9\u001b[201~\r\n')).toBe('sk-ant-api03-AbC_d-9');
+    expect(limparChave('  sk-ant-xyz  ')).toBe('sk-ant-xyz');
+    expect(limparChave('chave errada')).toBeNull();
+    expect(limparChave(undefined)).toBeNull();
   });
 
   it('lê a resposta da ferramenta e recusa resposta sem dados', () => {

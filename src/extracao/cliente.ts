@@ -54,9 +54,18 @@ export function lerResposta(json: unknown): Record<string, unknown> {
   return uso.input;
 }
 
+/**
+ * Terminais web costumam colar a chave com espaços, quebra de linha ou códigos de "colagem"
+ * (ex.: ESC[200~ ... ESC[201~). Aqui só a chave em si é aproveitada.
+ */
+export function limparChave(bruta: string | undefined): string | null {
+  const m = (bruta ?? '').match(/sk-ant-[A-Za-z0-9_-]+/);
+  return m ? m[0] : null;
+}
+
 export async function extrairDados(tipo: TipoDocumento, arquivos: ArquivoParaLer[]) {
-  const chave = process.env.ANTHROPIC_API_KEY;
-  if (!chave) throw new ErroExtracao('A chave da API do Claude ainda não foi configurada no servidor.');
+  const chave = limparChave(process.env.ANTHROPIC_API_KEY);
+  if (!chave) throw new ErroExtracao('A chave da API do Claude ainda não foi configurada no servidor (ou não está no formato sk-ant-...).');
   const modelo = process.env.ANTHROPIC_MODELO_EXTRACAO || MODELO_PADRAO;
   const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
