@@ -80,3 +80,9 @@ O sistema está em https://alugueis.agenteconsultor.com.br, no VPS srv2066831 da
 - **Contêiner:** projeto `crm-alugueis` do gerenciador de Docker. Ele baixa do GitHub a versão indicada em `VERSAO`, compila uma vez e atende em 127.0.0.1:3010.
 - **nginx e HTTPS:** o nginx do servidor encaminha o subdomínio para esse contêiner, com certificado Let's Encrypt, configurado por `deploy/configurar-nginx.sh`.
 - **Nova versão:** para publicar, atualize `VERSAO` e `URL_CODIGO` no projeto do gerenciador de Docker com o commit novo.
+
+## Documentos e leitura pelo agente
+
+Em **Documentos** você anexa contratos e documentos de inquilinos, proprietários e fiadores, em foto ou PDF escaneado, com até 15 MB por envio. O agente lê o documento com o modelo Claude Haiku. Cada campo extraído traz o trecho do documento de onde saiu e o grau de confiança da leitura. Nada vira cadastro sem a revisão do administrador.
+
+A chave da API do Claude fica fora do código, no arquivo `/root/.crm-alugueis-segredos.env` do servidor (`ANTHROPIC_API_KEY=...`, com permissão 600). O contêiner lê esse arquivo quando é recriado.
